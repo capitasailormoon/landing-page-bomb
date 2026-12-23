@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#102b25" />
+  <title>Natal de Heróis — Escreva sua cartinha</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+    :root {
+      --forest:#102b25; --forest2:#173c32; --red:#b83232; --gold:#d9b56d;
+      --cream:#f7f0e4; --ink:#26352e; --muted:#aab9ad;
+    }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; color:#fff; font-family:'DM Sans',sans-serif; min-height:100vh;
+      background: radial-gradient(circle at 80% 10%, #285346 0, transparent 32%),
+                  radial-gradient(circle at 10% 80%, #1a4035 0, transparent 30%), var(--forest);
+      overflow-x:hidden;
+    }
+    body::before {
+      content:""; position:fixed; inset:0; pointer-events:none; opacity:.12;
+      background-image: radial-gradient(#fff 1px,transparent 1px);
+      background-size:38px 38px;
+    }
+    .snow { position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:0; }
+    .flake { position:absolute; top:-20px; color:#fff; opacity:.65; animation:fall linear infinite; }
+    @keyframes fall { to { transform:translateY(110vh) translateX(35px); } }
+    .wrap { position:relative; z-index:1; width:min(1120px,92%); margin:auto; }
+    header { display:flex; align-items:center; justify-content:space-between; padding:26px 0; }
+    .brand { display:flex; gap:12px; align-items:center; font-weight:700; letter-spacing:.08em; font-size:12px; }
+    .brand-mark { width:42px;height:42px;border:1px solid #d9b56d88;border-radius:13px;display:grid;place-items:center;background:#ffffff0b;font-size:22px; }
+    .brand small { display:block;color:var(--gold);font-size:12px;letter-spacing:.22em;margin-top:3px;font-weight:600; }
+    .top-note { color:#c2d0c6;font-size:12px;letter-spacing:.12em;text-transform:uppercase; }
+    .hero { text-align:center; padding:45px 0 32px; max-width:790px; margin:auto; }
+    .eyebrow { color:var(--gold);font-size:12px;letter-spacing:.28em;text-transform:uppercase;font-weight:700; }
+    h1 { font-family:'Playfair Display',serif;font-size:clamp(42px,7vw,76px);line-height:1.03;margin:18px 0 16px;font-weight:600; }
+    h1 span { color:var(--gold);font-style:italic; }
+    .hero p { color:#c5d2ca;max-width:600px;margin:0 auto;line-height:1.8;font-size:15px; }
+    .hero-icons { display:flex;justify-content:center;align-items:center;gap:16px;margin:28px 0 0;color:var(--gold);font-size:22px; }
+    .hero-icons i { display:block;width:42px;height:1px;background:#d9b56d66; }
+    .content { display:grid;grid-template-columns: .92fr 1.08fr;gap:24px;align-items:start;padding:22px 0 70px; }
+    .panel { background:#ffffff0b;border:1px solid #ffffff1b;border-radius:22px;padding:26px;box-shadow:0 18px 55px #06171133;backdrop-filter:blur(10px); }
+    .panel h2 { font-family:'Playfair Display',serif;font-size:25px;margin:0 0 7px; }
+    .sub { color:#aebfb4;font-size:12px;line-height:1.6;margin:0 0 23px; }
+    label { display:block;font-size:12px;color:#d6e0d9;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin:17px 0 8px; }
+    input, textarea {
+      width:100%;border:1px solid #ffffff25;background:#0c241f;color:#fff;border-radius:11px;
+      padding:13px 14px;font:14px 'DM Sans',sans-serif;outline:none;transition:.2s;
+    }
+    input:focus,textarea:focus { border-color:var(--gold);box-shadow:0 0 0 3px #d9b56d1c; }
+    input::placeholder,textarea::placeholder { color:#82968a; }
+    textarea { min-height:180px;resize:vertical;line-height:1.65; }
+    .hint { color:#82968a;font-size:12px;margin-top:7px; }
+    .btn {
+      border:0;border-radius:12px;padding:14px 18px;font:700 13px 'DM Sans',sans-serif;cursor:pointer;
+      transition:transform .2s,filter .2s;display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    }
+    .btn:hover { transform:translateY(-2px);filter:brightness(1.08); }
+    .btn-primary { background:linear-gradient(135deg,#d9b56d,#b98b43);color:#1c2b22;width:100%;margin-top:20px; }
+    .preview-head { display:flex;justify-content:space-between;align-items:center;margin-bottom:16px; }
+    .preview-head h2 { margin:0; }
+    .live { color:#a9c6b2;font-size:12px;letter-spacing:.12em;text-transform:uppercase; }
+    .paper-shell { padding:12px;background:#ffffff0b;border:1px solid #ffffff1a;border-radius:17px; }
+    .paper {
+      position:relative;overflow:hidden;min-height:510px;padding:35px 34px 30px;
+      color:var(--ink);background:
+        radial-gradient(circle at 100% 0%, #e7d9bd 0, transparent 28%),
+        linear-gradient(145deg,#fffaf0,#f2e7d3);
+      box-shadow:0 10px 30px #06171155;
+    }
+    .paper::before { content:"";position:absolute;inset:12px;border:1px solid #c8a96e88;pointer-events:none; }
+    .paper-top { text-align:center;position:relative;z-index:1; }
+    .paper-top .ornament { color:#a52f2d;font-size:21px;letter-spacing:8px; }
+    .paper-kicker { font-size:12px;letter-spacing:.24em;color:#9a7843;text-transform:uppercase;font-weight:700;margin-top:9px; }
+    .paper h3 { font:600 30px 'Playfair Display',serif;color:#9e302d;margin:9px 0 3px; }
+    .paper-rule { width:70px;height:1px;background:#c8a96e;margin:14px auto 22px; }
+    .letter-to { font:italic 16px 'Playfair Display',serif;margin-bottom:16px;color:#45564b; }
+    .letter-body { white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.85 'Playfair Display',serif;color:#34443a;min-height:190px; }
+    .letter-sign { text-align:right;font:italic 16px 'Playfair Display',serif;color:#9e302d;margin-top:22px; }
+    .paper-bottom { display:flex;justify-content:space-between;align-items:end;margin-top:26px;position:relative;z-index:1; }
+    .fire-badge { flex:none;width:45px;height:45px;border:1px solid #b8323280;border-radius:50%;display:grid;place-items:center;font-size:22px; }
+    .bottom-copy { text-align:right;color:#947a52;font-size:12px;line-height:1.5;letter-spacing:.12em;text-transform:uppercase; }
+    .download-row { display:flex;gap:10px;margin-top:15px; }
+    .download-row .btn { flex:1; }
+    .btn-outline { background:transparent;border:1px solid #d9b56d77;color:#e7d4ad; }
+    .footer { text-align:center;color:#80978b;font-size:12px;padding:0 0 30px; }
+    .footer span { color:var(--gold); }
+
+    .app-shell { opacity:0; visibility:hidden; transform:translateY(18px); transition:opacity .7s ease,transform .7s ease,visibility .7s; }
+    .app-shell.visible { opacity:1; visibility:visible; transform:translateY(0); }
+    .intro-screen {
+      position:fixed; inset:0; z-index:10; display:grid; place-items:center; overflow:hidden;
+      padding:30px 20px; text-align:center;
+      background:radial-gradient(circle at 50% 38%,#285747 0,#173c32 38%,#0b211c 100%);
+      transition:opacity .8s ease,visibility .8s ease;
+    }
+    .intro-screen::before,.intro-screen::after {
+      content:"✦";position:absolute;color:#d9b56d66;font-size:24px;
+      animation:twinkle 3s ease-in-out infinite alternate;
+    }
+    .intro-screen::before { top:14%;left:15%; }
+    .intro-screen::after { bottom:17%;right:16%;animation-delay:1.2s; }
+    @keyframes twinkle { from{opacity:.25;transform:scale(.8)} to{opacity:1;transform:scale(1.2)} }
+    .intro-glow { position:absolute;width:500px;height:500px;border-radius:50%;background:#d9b56d0b;filter:blur(35px); }
+    .intro-content { position:relative;z-index:1;max-width:680px; }
+    .intro-brand { color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.22em;margin-bottom:42px; }
+    .intro-eyebrow { color:#d9b56d;font-size:12px;letter-spacing:.25em;font-weight:700; }
+    .intro-content h1 { font-size:clamp(39px,6vw,65px);margin:16px 0; }
+    .intro-content h1 em { color:var(--gold); }
+    .intro-description { color:#c5d2ca;font-size:14px;line-height:1.8;margin:0 auto 25px; }
+    .envelope-button { border:0;background:transparent;cursor:pointer;padding:20px 30px 12px;display:block;margin:auto; }
+    .envelope-hint { display:block;color:#e4d1a9;font-size:12px;font-weight:700;letter-spacing:.22em;margin-bottom:18px;animation:pulseHint 1.8s infinite; }
+    @keyframes pulseHint { 50%{opacity:.45} }
+    .envelope { position:relative;display:block;width:min(300px,70vw);height:190px;margin:auto;filter:drop-shadow(0 20px 24px #06171188);transition:transform .35s; }
+    .envelope-button:hover .envelope { transform:translateY(-7px) scale(1.025); }
+    .envelope-back { position:absolute;inset:0;background:#ead9b9;border-radius:9px; }
+    .envelope-paper { position:absolute;left:25px;right:25px;bottom:17px;height:145px;background:#fff8e9;border-radius:5px 5px 2px 2px;z-index:1;transition:transform .8s ease; }
+    .envelope-paper::before { content:"Feliz Natal!";position:absolute;top:35px;left:0;right:0;color:#a83230;font:italic 23px Georgia; }
+    .envelope-front { position:absolute;inset:0;z-index:3;background:#b83232;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);border-radius:0 0 9px 9px; }
+    .envelope-flap { position:absolute;inset:0;z-index:4;background:#d34a43;clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;transition:transform .65s ease; }
+    .envelope-seal { position:absolute;z-index:5;left:50%;top:57%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#e7c77f,#b98b43);color:#74302b;border:2px solid #f5dfaa;font-size:20px;transition:opacity .3s; }
+    .envelope-button.opening .envelope-flap { transform:rotateX(180deg); z-index:0; transition:transform .65s ease, z-index 0s .3s; }
+    .envelope-button.opening .envelope-paper { transform:translateY(-105px); }
+    .envelope-button.opening .envelope-seal { opacity:0; }
+    .intro-footer { color:#a9bbae;font-size:12px;letter-spacing:.15em;margin-top:35px; }
+    .intro-screen.dismissed { opacity:0;visibility:hidden;pointer-events:none; }
+    @media(max-width:500px) {
+      .intro-brand { margin-bottom:30px; }
+      .envelope { height:165px; }
+      .intro-footer { font-size:12px; }
+    }
+
+    @media(max-width:800px) {
+      .content { grid-template-columns:1fr; }
+      .hero { padding-top:28px; }
+      .top-note { display:none; }
+      .panel { padding:21px; }
+    }
+    @media(max-width:420px) { .paper { padding:28px 22px;min-height:500px; } .paper h3 {font-size:26px;} }
+    .credit { margin-top:14px;font-size:12px;opacity:.7; }
+    .helmet { width:30px;height:auto; }
+    .helmet.big { width:84px;display:block;margin:0 auto 10px; }
+  </style>
+</head>
+<body>
+
+  <section class="intro-screen" id="introScreen">
+    <div class="intro-glow"></div>
+    <div class="intro-content">
+      <div class="intro-brand"><img class="helmet big" alt="">NATAL DE HERÓIS</div>
+      <p class="intro-eyebrow">SUA MISSÃO DE CARINHO COMEÇA AQUI</p>
+      <h1>Uma cartinha,<br><em>um gesto de carinho.</em></h1>
+      <p class="intro-description">Neste Natal, suas palavras podem aquecer um coração.<br>Toque no envelope e escreva sua cartinha.</p>
+      <button class="envelope-button" id="openLetter" aria-label="Abrir a cartinha de Natal">
+        <span class="envelope-hint">TOQUE PARA ABRIR</span>
+        <span class="envelope" id="envelope">
+          <span class="envelope-paper"></span>
+          <span class="envelope-back"></span>
+          <span class="envelope-front"></span>
+          <span class="envelope-flap"></span>
+          <span class="envelope-seal">✦</span>
+        </span>
+      </button>
+      <div class="intro-footer">✨ &nbsp; CORAGEM PARA CUIDAR. AMOR PARA COMPARTILHAR. &nbsp; ✨</div>
+    </div>
+  </section>
+
+  <div class="snow" id="snow"></div>
+  <div class="wrap app-shell" id="appShell">
+    <header>
+      <div class="brand"><div class="brand-mark"><img class="helmet" alt=""></div><div>NATAL DE HERÓIS<small>UMA MENSAGEM ESPECIAL</small></div></div>
+      <div class="top-note">✨ Um gesto que aquece o coração</div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">★ Uma missão de carinho neste Natal ★</div>
+      <h1>Espalhe carinho.<br><span>Acenda a magia.</span></h1>
+      <p>Neste Natal, toda palavra de carinho é capaz de aquecer um coração. Escreva sua cartinha, prepare uma mensagem especial e leve um pouco dessa magia para alguém.</p>
+      <div class="hero-icons"><i></i>🎄 <img class="helmet" alt=""> ✨ <i></i></div>
+    </section>
+
+    <main class="content">
+      <section class="panel">
+        <h2>Sua cartinha de Natal</h2>
+        <p class="sub">Preencha os campos e acompanhe sua mensagem ganhar vida na prévia ao lado.</p>
+        <label for="recipient">Para quem é essa cartinha?</label>
+        <input id="recipient" maxlength="45" placeholder="Ex.: Para alguém especial..." />
+        <label for="message">Sua mensagem</label>
+        <textarea id="message" maxlength="850" placeholder="Escreva aqui seus desejos, agradecimentos e palavras de carinho..."></textarea>
+        <div class="hint"><span id="count">0</span>/850 caracteres</div>
+        <label for="signature">Com carinho,</label>
+        <input id="signature" maxlength="45" placeholder="Seu nome ou assinatura" />
+        <button class="btn btn-primary" id="downloadBtn">⬇ Baixar minha cartinha em PNG</button>
+        <p class="hint" style="text-align:center">Sua cartinha será salva como uma imagem para compartilhar ou guardar.</p>
+      </section>
+
+      <section class="panel">
+        <div class="preview-head"><h2>Prévia da cartinha</h2><span class="live">● AO VIVO</span></div>
+        <div class="paper-shell">
+          <article class="paper" id="paper">
+            <div class="paper-top">
+              <div class="ornament">✦ ❄ ✦</div>
+              <div class="paper-kicker">Uma mensagem feita com carinho</div>
+              <h3>Feliz Natal!</h3>
+              <div class="paper-rule"></div>
+            </div>
+            <div class="letter-to" id="previewRecipient">Para alguém especial,</div>
+            <div class="letter-body" id="previewMessage">Que neste Natal não faltem motivos para sorrir, esperança para seguir em frente e pessoas especiais para compartilhar os melhores momentos.
+
+Que a luz desta época ilumine seu caminho e aqueça seu coração!</div>
+            <div class="letter-sign" id="previewSignature">Com carinho, alguém especial ❤️</div>
+            <div class="paper-bottom">
+              <div class="fire-badge"><img class="helmet" alt=""></div>
+              <div class="bottom-copy">Natal de Heróis<br>Coragem para cuidar. Amor para compartilhar.</div>
+            </div>
+          </article>
+        </div>
+        <div class="download-row">
+          <button class="btn btn-outline" id="resetBtn">↺ Limpar cartinha</button>
+          <button class="btn btn-outline" id="downloadAgain">⬇ Baixar PNG</button>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">Feito para espalhar esperança neste Natal <span>✦</span><div class="credit">Developed by Marcos &amp; Sailor Moon</div></footer>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const helmet = new Image();
+    helmet.src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="240" height="200" viewBox="0 0 120 100"><path d="M20 70C20 40 38 28 60 28s40 12 40 42z" fill="#c9342f"/><path d="M10 68h100q8 2 4 10-20 10-54 8-34 2-54-8-4-8 4-10z" fill="#9e2723"/><path d="M46 50h28v12q-4 12-14 16-10-4-14-16z" fill="#e7c77f"/><text x="60" y="65" font-family="Arial" font-size="11" font-weight="bold" text-anchor="middle" fill="#74302b">193</text><path d="M36 34C40 12 66-2 86 10q14 8 16 26-12-12-24-6z" fill="#e2564c"/><path d="M36 36q22-12 46-4" stroke="#fff8e9" stroke-width="10" stroke-linecap="round" fill="none"/><circle cx="102" cy="38" r="8" fill="#fff8e9"/></svg>');
+    document.querySelectorAll('img.helmet').forEach(img => img.src = helmet.src);
+    const recipient = $('recipient'), message = $('message'), signature = $('signature');
+    function updatePreview() {
+      $('previewRecipient').textContent = (recipient.value.trim() || 'Para alguém especial') + ',';
+      $('previewMessage').textContent = message.value.trim() || 'Que neste Natal não faltem motivos para sorrir, esperança para seguir em frente e pessoas especiais para compartilhar os melhores momentos.\n\nQue a luz desta época ilumine seu caminho e aqueça seu coração!';
+      $('previewSignature').textContent = signature.value.trim() ? 'Com carinho, ' + signature.value.trim() : 'Com carinho, alguém especial ❤️';
+      $('count').textContent = message.value.length;
+    }
+    [recipient,message,signature].forEach(el => el.addEventListener('input', updatePreview));
+    $('resetBtn').addEventListener('click', () => {
+      recipient.value = ''; message.value = ''; signature.value = ''; updatePreview();
+    });
+
+    function roundedRect(ctx,x,y,w,h,r) {
+      ctx.beginPath(); ctx.roundRect(x,y,w,h,r);
+    }
+    function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+      const paragraphs = text.split('\n');
+      paragraphs.forEach((paragraph, pIndex) => {
+        const words = paragraph.replace(/\S{40}/g, '$& ').split(/\s+/); let line = '';
+        for (const word of words) {
+          const test = line ? line + ' ' + word : word;
+          if (ctx.measureText(test).width > maxWidth && line) {
+            ctx.fillText(line,x,y); line = word; y += lineHeight;
+          } else line = test;
+        }
+        if (line) { ctx.fillText(line,x,y); y += lineHeight; }
+        if (pIndex < paragraphs.length - 1) y += lineHeight * .55;
+      });
+      return y;
+    }
+    async function downloadCard() {
+      await Promise.all(['30px','italic 34px','bold 72px'].map(f => document.fonts.load(f + ' "Playfair Display"')).concat(helmet.decode())).catch(() => {});
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      const W = 1200, H = 1500; canvas.width = W; canvas.height = H;
+      const bg = ctx.createLinearGradient(0,0,W,H);
+      bg.addColorStop(0,'#102b25'); bg.addColorStop(1,'#1d493b');
+      ctx.fillStyle = bg; ctx.fillRect(0,0,W,H);
+      // subtle festive dots
+      for (let i=0;i<90;i++) {
+        const x=(i*137)%W, y=(i*223)%H;
+        ctx.fillStyle = i%3===0 ? '#d9b56d55' : '#ffffff30';
+        ctx.beginPath(); ctx.arc(x,y,(i%4)+2,0,Math.PI*2); ctx.fill();
+      }
+      ctx.fillStyle='#d9b56d'; ctx.font='bold 24px Arial'; ctx.textAlign='center';
+      ctx.fillText('N A T A L   D E   H E R Ó I S',W/2,100);
+      ctx.fillStyle='#ffffff'; ctx.font='64px "Playfair Display", Georgia, serif'; ctx.drawImage(helmet,W/2-72,120,144,120);
+      // paper
+      const px=95, py=255, pw=1010, ph=1110;
+      const paperGrad=ctx.createLinearGradient(px,py,px+pw,py+ph);
+      paperGrad.addColorStop(0,'#fffaf0'); paperGrad.addColorStop(1,'#f0e4cf');
+      ctx.fillStyle=paperGrad; roundedRect(ctx,px,py,pw,ph,18); ctx.fill();
+      ctx.strokeStyle='#c8a96e'; ctx.lineWidth=3; roundedRect(ctx,px+22,py+22,pw-44,ph-44,10); ctx.stroke();
+      ctx.textAlign='center'; ctx.fillStyle='#a52f2d'; ctx.font='34px "Playfair Display", Georgia, serif';
+      ctx.fillText('✦   ❄   ✦',W/2,py+105);
+      ctx.fillStyle='#9a7843'; ctx.font='bold 18px Arial';
+      ctx.fillText('UMA MENSAGEM FEITA COM CARINHO',W/2,py+155);
+      ctx.fillStyle='#9e302d'; ctx.font='bold 72px "Playfair Display", Georgia, serif';
+      ctx.fillText('Feliz Natal!',W/2,py+245);
+      ctx.strokeStyle='#c8a96e'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(510,py+285);ctx.lineTo(690,py+285);ctx.stroke();
+      ctx.textAlign='left'; ctx.fillStyle='#45564b'; ctx.font='italic 34px "Playfair Display", Georgia, serif';
+      ctx.fillText((recipient.value.trim() || 'Para alguém especial')+',',px+85,py+370);
+      ctx.fillStyle='#34443a'; ctx.font='30px "Playfair Display", Georgia, serif';
+      const bodyText=message.value.trim() || 'Que neste Natal não faltem motivos para sorrir, esperança para seguir em frente e pessoas especiais para compartilhar os melhores momentos.\n\nQue a luz desta época ilumine seu caminho e aqueça seu coração!';
+      let size = 30;
+      const draw = ctx.fillText;
+      const measure = () => {
+        ctx.font = size + 'px "Playfair Display", Georgia, serif';
+        ctx.fillText = () => {};
+        const end = wrapText(ctx,bodyText,px+85,py+445,pw-170,size*1.63);
+        ctx.fillText = draw;
+        return end;
+      };
+      while (measure() > py+910 && size > 14) size--;
+      wrapText(ctx,bodyText,px+85,py+445,pw-170,size*1.63);
+      ctx.textAlign='right'; ctx.fillStyle='#9e302d'; ctx.font='italic 34px "Playfair Display", Georgia, serif';
+      ctx.fillText(signature.value.trim() ? 'Com carinho, '+signature.value.trim() : 'Com carinho, alguém especial ❤️',px+pw-85,py+940);
+      ctx.textAlign='left'; ctx.font='42px Arial'; ctx.drawImage(helmet,px+75,py+975,84,70);
+      ctx.textAlign='right'; ctx.fillStyle='#947a52'; ctx.font='bold 15px Arial';
+      ctx.fillText('CORAGEM PARA CUIDAR. AMOR PARA COMPARTILHAR.',px+pw-80,py+1030);
+      ctx.fillStyle='#d9b56d'; ctx.font='18px Arial'; ctx.textAlign='center';
+      ctx.fillText('ESPALHE ESPERANÇA NESTE NATAL  ✦',W/2,1440);
+      const link=document.createElement('a');
+      link.download='minha-cartinha-de-natal.png'; link.href=canvas.toDataURL('image/png'); link.click();
+    }
+    $('downloadBtn').addEventListener('click',downloadCard);
+    $('downloadAgain').addEventListener('click',downloadCard);
+
+
+    const openLetterButton = $('openLetter');
+    openLetterButton.addEventListener('click', () => {
+      if (openLetterButton.classList.contains('opening')) return;
+      openLetterButton.classList.add('opening');
+      window.setTimeout(() => {
+        $('introScreen').classList.add('dismissed');
+        $('appShell').classList.add('visible');
+        window.setTimeout(() => {
+          $('recipient').focus({preventScroll:true});
+          window.scrollTo({top:0,behavior:'smooth'});
+        }, 650);
+      }, 650);
+    });
+
+    // Gentle falling snow
+    const snow=$('snow');
+    for(let i=0;i<34;i++){
+      const flake=document.createElement('span'); flake.className='flake'; flake.textContent='❄';
+      flake.style.left=Math.random()*100+'%';
+      flake.style.animationDuration=(9+Math.random()*13)+'s';
+      flake.style.animationDelay=(-Math.random()*18)+'s';
+      flake.style.fontSize=(8+Math.random()*12)+'px';
+      snow.appendChild(flake);
+    }
+    updatePreview();
+  </script>
+</body>
+</html>
